@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require("express");
 const path = require("path");
 const cookieParser = require("cookie-parser");
@@ -10,11 +11,12 @@ const staticRoute = require("./routes/staticRouter");
 const userRoute = require("./routes/user");
 
 const app = express();
-const PORT = 8000;
+const PORT = process.env.PORT;
 
 app.use(cookieParser());
-
-connectToMongoDB(process.env.MONGODB ?? "mongodb://localhost:27017/short-url").then(() =>
+const MONGO_URI = process.env.MONGO_URI;
+connectToMongoDB(MONGO_URI , {tls: true,
+  tlsAllowInvalidCertificates: true,}).then(() =>
   console.log("Mongodb connected")
 );
 
